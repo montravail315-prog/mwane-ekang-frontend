@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+/* Modular Imports */
+@import "./variables.css";
+@import "./typography.css";
+@import "./animations.css";
+
+@layer base {
+  body {
+    @apply text-slate-900 bg-slate-50/50 min-h-screen selection:bg-indigo-100 selection:text-indigo-900;
+  }
+}
+
+@layer components {
+  .glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+  }
+
+  .glass-dark {
+    background: var(--glass-dark-bg);
+    backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid var(--glass-dark-border);
+  }
+
+  .glass-reflection {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .glass-reflection::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--glass-reflection);
+    pointer-events: none;
+    opacity: 0.5;
+  }
+}
